@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Learn — AI Learning Playground{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-6 py-16">
+
+  <!-- Header -->
+  <div class="mb-12 animate-fade-up">
+    <p class="text-accent text-sm font-medium mb-2 uppercase tracking-widest">Library</p>
+    <h1 class="font-serif text-5xl text-ink mb-4">Lessons</h1>
+    <p class="text-steel text-lg font-light max-w-lg">Six topics. Clear explanations. No fluff — just the ideas that matter most in modern AI.</p>
+  </div>
+
+  <!-- Level filter pills -->
+  <div class="flex gap-2 mb-10 animate-fade-up delay-100">
+    <button onclick="filterTopics('all')" id="filter-all" class="filter-btn active-filter px-4 py-1.5 rounded-full text-sm font-medium border transition-all">All</button>
+    <button onclick="filterTopics('Beginner')" id="filter-Beginner" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium border border-mist text-steel hover:border-accent hover:text-accent transition-all">Beginner</button>
+    <button onclick="filterTopics('Intermediate')" id="filter-Intermediate" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium border border-mist text-steel hover:border-accent hover:text-accent transition-all">Intermediate</button>
+    <button onclick="filterTopics('Advanced')" id="filter-Advanced" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium border border-mist text-steel hover:border-accent hover:text-accent transition-all">Advanced</button>
+  </div>
+
+  <!-- Topic Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="topics-grid">
+    {% for topic in topics %}
+    <div class="topic-card card-hover bg-white rounded-3xl p-7 border border-mist cursor-pointer group animate-fade-up"
+         data-level="{{ topic.level }}"
+         style="animation-delay: {{ loop.index0 * 0.07 }}s; opacity: 0;"
+         onclick="openModal({{ loop.index0 }})">
+
+      <div class="flex items-start justify-between mb-5">
+        <div class="text-3xl">{{ topic.icon }}</div>
+        <span class="text-xs font-medium px-2.5 py-1 rounded-full
+          {% if topic.level == 'Beginner' %}bg-green-50 text-green-700
+          {% elif topic.level == 'Intermediate' %}bg-amber-50 text-amber-700
+          {% else %}bg-red-50 text-red-700{% endif %}">
+          {{ topic.level }}
+        </span>
+      </div>
+
+      <h3 class="font-semibold text-ink text-lg mb-2 group-hover:text-accent transition-colors">{{ topic.title }}</h3>
+      <p class="text-steel text-sm leading-relaxed mb-5">{{ topic.description }}</p>
+
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1 text-steel text-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          {{ topic.duration }}
+        </div>
+        <span class="text-accent text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">Open →</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</section>
+
+<!-- Lesson Modal -->
+<div id="lesson-modal" class="fixed inset-0 z-50 flex items-center justify-center p-6 hidden">
+  <div class="absolute inset-0 bg-ink/30 backdrop-blur-sm" onclick="closeModal()"></div>
+  <div class="glass relative max-w-lg w-full rounded-3xl p-8 shadow-2xl animate-fade-up">
+    <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full hover:bg-mist transition-colors text-steel">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div id="modal-icon" class="text-4xl mb-4"></div>
+    <div id="modal-level" class="text-xs font-medium px-2.5 py-1 rounded-full inline-block mb-4"></div>
+    <h2 id="modal-title" class="font-serif text-3xl text-ink mb-3"></h2>
+    <p id="modal-desc" class="text-steel leading-relaxed mb-6"></p>
+    <div class="flex items-center gap-2 text-steel text-sm mb-8">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span id="modal-duration"></span>
+    </div>
+    <button onclick="closeModal()" class="w-full bg-ink text-white font-medium py-3 rounded-2xl hover:bg-accent transition-colors">
+      Mark as Complete ✓
+    </button>
+  </div>
+</div>
+
+<script>
+  const topics = {{ topics | tojson }};
+
+  function openModal(idx) {
+    const t = topics[idx];
+    document.getElementById('modal-icon').textContent = t.icon;
+    document.getElementById('modal-title').textContent = t.title;
+    document.getElementById('modal-desc').textContent = t.description;
+    document.getElementById('modal-duration').textContent = t.duration;
+    const lvl = document.getElementById('modal-level');
+    lvl.textContent = t.level;
+    lvl.className = `text-xs font-medium px-2.5 py-1 rounded-full inline-block mb-4 ${
+      t.level === 'Beginner' ? 'bg-green-50 text-green-700' :
+      t.level === 'Intermediate' ? 'bg-amber-50 text-amber-700' :
+      'bg-red-50 text-red-700'
+    }`;
+    document.getElementById('lesson-modal').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    document.getElementById('lesson-modal').classList.add('hidden');
+  }
+
+  function filterTopics(level) {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium border border-mist text-steel hover:border-accent hover:text-accent transition-all';
+    });
+    const activeBtn = document.getElementById('filter-' + level);
+    activeBtn.className = 'filter-btn active-filter px-4 py-1.5 rounded-full text-sm font-medium border border-accent text-accent bg-accent/5 transition-all';
+
+    document.querySelectorAll('.topic-card').forEach(card => {
+      if (level === 'all' || card.dataset.level === level) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+{% endblock %}

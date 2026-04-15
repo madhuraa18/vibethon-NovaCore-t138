@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}AI Learning Playground — Learn AI, Beautifully{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden min-h-[92vh] flex items-center">
+
+  <!-- Subtle background blobs -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full" style="background: radial-gradient(circle, rgba(88,86,214,0.12) 0%, transparent 70%);"></div>
+    <div class="absolute bottom-[5%] left-[-5%] w-[500px] h-[500px] rounded-full" style="background: radial-gradient(circle, rgba(124,122,255,0.09) 0%, transparent 70%);"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 py-24 w-full">
+    <div class="max-w-3xl">
+
+      <div class="animate-fade-up delay-100 inline-flex items-center gap-2 bg-white border border-mist rounded-full px-4 py-1.5 mb-8 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-xs font-medium text-steel">New · Transformer Architecture module added</span>
+      </div>
+
+      <h1 class="animate-fade-up delay-200 font-serif text-[4.5rem] leading-[1.05] tracking-tight text-ink mb-6">
+        Learn AI the<br><em class="not-italic text-accent">way you think.</em>
+      </h1>
+
+      <p class="animate-fade-up delay-300 text-xl text-steel font-light leading-relaxed mb-10 max-w-xl">
+        Bite-sized lessons, interactive quizzes, and a personal dashboard — all designed to make machine learning feel natural and inevitable.
+      </p>
+
+      <div class="animate-fade-up delay-400 flex items-center gap-4">
+        <a href="/learn" class="bg-ink text-white font-medium px-7 py-3.5 rounded-full hover:bg-accent transition-all duration-200 shadow-lg shadow-ink/10 hover:shadow-accent/20">
+          Explore lessons →
+        </a>
+        <a href="/quiz" class="text-ink font-medium px-7 py-3.5 rounded-full border border-mist hover:border-accent hover:text-accent transition-all duration-200 bg-white">
+          Take a quiz
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="animate-fade-up delay-500 flex items-center gap-8 mt-14 pt-10 border-t border-mist">
+        <div>
+          <div class="text-2xl font-semibold text-ink">6</div>
+          <div class="text-sm text-steel mt-0.5">AI topics</div>
+        </div>
+        <div class="w-px h-8 bg-mist"></div>
+        <div>
+          <div class="text-2xl font-semibold text-ink">5</div>
+          <div class="text-sm text-steel mt-0.5">Quiz questions</div>
+        </div>
+        <div class="w-px h-8 bg-mist"></div>
+        <div>
+          <div class="text-2xl font-semibold text-ink">100%</div>
+          <div class="text-sm text-steel mt-0.5">Free to learn</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="font-serif text-4xl text-ink mb-3">Everything you need to<br><em class="not-italic text-accent">understand AI.</em></h2>
+      <p class="text-steel text-lg font-light">Three focused tools, one seamless experience.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Card 1 -->
+      <a href="/learn" class="card-hover group bg-fog rounded-3xl p-8 block">
+        <div class="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors">
+          <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-ink mb-2">Structured Lessons</h3>
+        <p class="text-steel text-sm leading-relaxed">Six curated topics from Neural Networks to AI Ethics. Each lesson fits in your coffee break.</p>
+        <div class="mt-6 text-accent text-sm font-medium group-hover:gap-2 flex items-center gap-1 transition-all">Browse topics <span>→</span></div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="/quiz" class="card-hover group bg-fog rounded-3xl p-8 block">
+        <div class="w-12 h-12 bg-violet-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-violet-500/20 transition-colors">
+          <svg class="w-6 h-6 text-violet-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-ink mb-2">Interactive Quizzes</h3>
+        <p class="text-steel text-sm leading-relaxed">Test your knowledge with instant feedback and clear explanations for every answer.</p>
+        <div class="mt-6 text-violet-500 text-sm font-medium flex items-center gap-1 transition-all">Take a quiz <span>→</span></div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="/dashboard" class="card-hover group bg-fog rounded-3xl p-8 block">
+        <div class="w-12 h-12 bg-teal-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-500/20 transition-colors">
+          <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-ink mb-2">Personal Dashboard</h3>
+        <p class="text-steel text-sm leading-relaxed">Track your progress, streaks, and earned badges. See exactly how far you've come.</p>
+        <div class="mt-6 text-teal-600 text-sm font-medium flex items-center gap-1 transition-all">View progress <span>→</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="py-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="bg-ink rounded-3xl px-12 py-16 text-center relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 right-0 w-96 h-96 rounded-full" style="background: radial-gradient(circle, rgba(88,86,214,0.3) 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+      </div>
+      <div class="relative">
+        <h2 class="font-serif text-4xl text-white mb-4">Ready to start?</h2>
+        <p class="text-white/50 text-lg font-light mb-8">Your first lesson takes less than 20 minutes.</p>
+        <a href="/learn" class="inline-block bg-white text-ink font-semibold px-8 py-3.5 rounded-full hover:bg-accent hover:text-white transition-all duration-200">
+          Begin learning →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

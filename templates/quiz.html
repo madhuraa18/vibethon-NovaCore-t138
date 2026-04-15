@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Quiz — AI Learning Playground{% endblock %}
+
+{% block content %}
+<section class="max-w-2xl mx-auto px-6 py-16">
+
+  <div class="mb-10 animate-fade-up">
+    <p class="text-accent text-sm font-medium mb-2 uppercase tracking-widest">Test yourself</p>
+    <h1 class="font-serif text-5xl text-ink mb-4">Quiz</h1>
+    <p class="text-steel text-lg font-light">{{ questions | length }} questions. Instant explanations. How well do you know AI?</p>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="bg-mist rounded-full h-1 mb-10 animate-fade-up delay-100">
+    <div id="progress-bar" class="bg-accent h-1 rounded-full transition-all duration-500" style="width: 0%"></div>
+  </div>
+
+  <!-- Quiz Container -->
+  <div id="quiz-container" class="animate-fade-up delay-200">
+
+    {% for q in questions %}
+    <div class="question-block hidden" id="q-{{ loop.index0 }}">
+      <div class="bg-white border border-mist rounded-3xl p-8">
+
+        <div class="flex items-center justify-between mb-6">
+          <span class="text-steel text-sm">Question {{ loop.index }} of {{ questions | length }}</span>
+          <span class="text-xs font-medium px-2.5 py-1 bg-fog rounded-full text-steel">AI Fundamentals</span>
+        </div>
+
+        <h2 class="font-semibold text-xl text-ink mb-7 leading-snug">{{ q.question }}</h2>
+
+        <div class="space-y-3" id="options-{{ loop.index0 }}">
+          {% for opt in q.options %}
+          <button
+            class="option-btn w-full text-left px-5 py-4 rounded-2xl border border-mist hover:border-accent hover:bg-accent/5 transition-all text-sm font-medium text-ink"
+            data-qidx="{{ loop.index0 - 1 }}"
+            data-aidx="{{ loop.index0 }}"
+            data-correct="{{ q.answer }}"
+            data-mine="{{ loop.index0 - 1 }}"
+            onclick="selectAnswer(this, {{ loop.index0 - 1 }}, {{ loop.index0 }})">
+            <span class="inline-flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full border border-mist flex items-center justify-center text-xs text-steel option-circle">{{ ['A','B','C','D'][loop.index0-1] }}</span>
+              {{ opt }}
+            </span>
+          </button>
+          {% endfor %}
+        </div>
+
+        <!-- Explanation (hidden initially) -->
+        <div id="explanation-{{ loop.index0 }}" class="hidden mt-5 p-4 bg-blue-50 border border-blue-100 rounded-2xl">
+          <p class="text-sm text-blue-800 font-medium mb-1">💡 Explanation</p>
+          <p class="text-sm text-blue-700 leading-relaxed">{{ q.explanation }}</p>
+        </div>
+
+        <div class="flex justify-end mt-7">
+          <button id="next-btn-{{ loop.index0 }}" onclick="nextQuestion({{ loop.index0 }}, {{ questions | length }})"
+            class="hidden bg-ink text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-accent transition-colors">
+            {% if loop.last %}See Results{% else %}Next question →{% endif %}
+          </button>
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="hidden">
+      <div class="bg-white border border-mist rounded-3xl p-10 text-center">
+        <div class="text-6xl mb-4" id="results-emoji">🎉</div>
+        <h2 class="font-serif text-4xl text-ink mb-2">Quiz Complete!</h2>
+        <p class="text-steel mb-8">Here's how you did:</p>
+
+        <div class="inline-flex items-center gap-6 bg-fog rounded-2xl px-8 py-5 mb-8">
+          <div>
+            <div class="text-4xl font-semibold text-ink" id="score-display">0</div>
+            <div class="text-steel text-sm mt-1">Correct</div>
+          </div>
+          <div class="w-px h-10 bg-mist"></div>
+          <div>
+            <div class="text-4xl font-semibold text-ink">{{ questions | length }}</div>
+            <div class="text-steel text-sm mt-1">Total</div>
+          </div>
+          <div class="w-px h-10 bg-mist"></div>
+          <div>
+            <div class="text-4xl font-semibold text-ink" id="pct-display">0%</div>
+            <div class="text-steel text-sm mt-1">Score</div>
+          </div>
+        </div>
+
+        <p class="text-steel text-sm mb-8" id="results-message"></p>
+
+        <div class="flex justify-center gap-3">
+          <button onclick="restartQuiz()" class="bg-ink text-white font-medium px-7 py-3 rounded-full hover:bg-accent transition-colors">
+            Try Again
+          </button>
+          <a href="/learn" class="border border-mist text-ink font-medium px-7 py-3 rounded-full hover:border-accent hover:text-accent transition-colors">
+            Back to Learn
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const totalQ = {{ questions | length }};
+  let score = 0;
+  let answered = {};
+
+  // Show first question
+  document.getElementById('q-0').classList.remove('hidden');
+  updateProgress(0);
+
+  function selectAnswer(btn, optionIdx, qIdx) {
+    if (answered[qIdx]) return;
+    answered[qIdx] = true;
+
+    const correctIdx = parseInt(btn.dataset.correct);
+    const isCorrect = optionIdx === correctIdx;
+    if (isCorrect) score++;
+
+    // Style all buttons
+    const allBtns = document.querySelectorAll(`#options-${qIdx} .option-btn`);
+    allBtns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === correctIdx) {
+        b.className = 'option-btn w-full text-left px-5 py-4 rounded-2xl border border-green-300 bg-green-50 text-sm font-medium text-green-800 transition-all cursor-default';
+      } else if (i === optionIdx && !isCorrect) {
+        b.className = 'option-btn w-full text-left px-5 py-4 rounded-2xl border border-red-300 bg-red-50 text-sm font-medium text-red-800 transition-all cursor-default';
+      } else {
+        b.className = 'option-btn w-full text-left px-5 py-4 rounded-2xl border border-mist bg-fog text-sm font-medium text-steel transition-all cursor-default opacity-50';
+      }
+    });
+
+    document.getElementById(`explanation-${qIdx}`).classList.remove('hidden');
+    document.getElementById(`next-btn-${qIdx}`).classList.remove('hidden');
+    updateProgress(Object.keys(answered).length);
+  }
+
+  function nextQuestion(currentIdx, total) {
+    document.getElementById(`q-${currentIdx}`).classList.add('hidden');
+    const nextIdx = currentIdx + 1;
+    if (nextIdx < total) {
+      document.getElementById(`q-${nextIdx}`).classList.remove('hidden');
+    } else {
+      showResults(total);
+    }
+  }
+
+  function showResults(total) {
+    document.getElementById('results-screen').classList.remove('hidden');
+    document.getElementById('score-display').textContent = score;
+    const pct = Math.round((score / total) * 100);
+    document.getElementById('pct-display').textContent = pct + '%';
+    document.getElementById('progress-bar').style.width = '100%';
+
+    const emoji = pct === 100 ? '🏆' : pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '📚';
+    const msg = pct === 100 ? "Perfect score! You're an AI expert." : pct >= 80 ? "Great work! You really know your AI." : pct >= 60 ? "Good effort! A bit more study and you'll ace it." : "Keep learning! You'll get there.";
+    document.getElementById('results-emoji').textContent = emoji;
+    document.getElementById('results-message').textContent = msg;
+  }
+
+  function updateProgress(answered) {
+    document.getElementById('progress-bar').style.width = ((answered / totalQ) * 100) + '%';
+  }
+
+  function restartQuiz() {
+    score = 0; answered = {};
+    document.getElementById('results-screen').classList.add('hidden');
+    for (let i = 0; i < totalQ; i++) {
+      const block = document.getElementById(`q-${i}`);
+      block.classList.add('hidden');
+      document.getElementById(`explanation-${i}`).classList.add('hidden');
+      document.getElementById(`next-btn-${i}`).classList.add('hidden');
+      document.querySelectorAll(`#options-${i} .option-btn`).forEach(b => {
+        b.disabled = false;
+        b.className = 'option-btn w-full text-left px-5 py-4 rounded-2xl border border-mist hover:border-accent hover:bg-accent/5 transition-all text-sm font-medium text-ink';
+      });
+    }
+    document.getElementById('q-0').classList.remove('hidden');
+    updateProgress(0);
+  }
+</script>
+{% endblock %}
