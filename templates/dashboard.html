@@ -4,146 +4,195 @@
 {% block content %}
 <section class="max-w-6xl mx-auto px-6 py-16">
 
-  <div class="mb-12 animate-fade-up">
-    <p class="text-accent text-sm font-medium mb-2 uppercase tracking-widest">Your progress</p>
-    <h1 class="font-serif text-5xl text-ink mb-4">Dashboard</h1>
-    <p class="text-steel text-lg font-light">Track every step of your AI learning journey.</p>
+  <div class="mb-12 animate-slide-in-left">
+    <p class="text-accent dark:text-dark-accent text-sm font-medium mb-2 uppercase tracking-widest">Your progress</p>
+    <h1 class="font-serif text-5xl text-ink dark:text-dark-text mb-4 animate-glow">Dashboard</h1>
+    <p class="text-steel dark:text-dark-text-secondary text-lg font-light animate-fade-up delay-200">Track every step of your AI learning journey.</p>
   </div>
 
-  <!-- Stats Row -->
+  <!-- Interactive Stats Row -->
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
     <!-- Lessons -->
-    <div class="bg-white border border-mist rounded-3xl p-6 animate-fade-up delay-100">
-      <div class="w-10 h-10 rounded-2xl bg-accent/10 flex items-center justify-center mb-4">
-        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-6 animate-bounce-in delay-100 hover:transform hover:scale-105 transition-all duration-300 cursor-pointer interactive-btn">
+      <div class="w-12 h-12 rounded-2xl bg-accent/10 dark:bg-dark-accent/20 flex items-center justify-center mb-4 animate-float">
+        <svg class="w-6 h-6 text-accent dark:text-dark-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
         </svg>
       </div>
-      <div class="text-3xl font-semibold text-ink">{{ stats.lessons_completed }}<span class="text-steel text-lg font-normal">/{{ stats.total_lessons }}</span></div>
-      <div class="text-steel text-sm mt-1">Lessons Done</div>
+      <div class="text-3xl font-bold text-ink dark:text-dark-text animate-pulse-slow">{{ progress }}<span class="text-steel dark:text-dark-text-secondary text-lg font-normal">%</span></div>
+      <div class="text-steel dark:text-dark-text-secondary text-sm mt-1">Progress</div>
     </div>
 
     <!-- Quiz Score -->
-    <div class="bg-white border border-mist rounded-3xl p-6 animate-fade-up delay-200">
-      <div class="w-10 h-10 rounded-2xl bg-violet-500/10 flex items-center justify-center mb-4">
-        <svg class="w-5 h-5 text-violet-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-6 animate-bounce-in delay-200 hover:transform hover:scale-105 transition-all duration-300 cursor-pointer interactive-btn">
+      <div class="w-12 h-12 rounded-2xl bg-violet-500/10 flex items-center justify-center mb-4 animate-float" style="animation-delay: 0.2s;">
+        <svg class="w-6 h-6 text-violet-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
       </div>
-      <div class="text-3xl font-semibold text-ink">{{ stats.quiz_score }}<span class="text-steel text-lg font-normal">%</span></div>
-      <div class="text-steel text-sm mt-1">Avg Quiz Score</div>
+      <div class="text-3xl font-bold text-ink dark:text-dark-text animate-pulse-slow" style="animation-delay: 0.4s;">{{ "%.1f"|format(avg_quiz_score) }}<span class="text-steel dark:text-dark-text-secondary text-lg font-normal">%</span></div>
+      <div class="text-steel dark:text-dark-text-secondary text-sm mt-1">Avg Quiz Score</div>
     </div>
 
-    <!-- Streak -->
-    <div class="bg-white border border-mist rounded-3xl p-6 animate-fade-up delay-300">
-      <div class="w-10 h-10 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-4 text-xl">🔥</div>
-      <div class="text-3xl font-semibold text-ink">{{ stats.streak_days }}<span class="text-steel text-lg font-normal"> days</span></div>
-      <div class="text-steel text-sm mt-1">Current Streak</div>
+    <!-- Game Score -->
+    <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-6 animate-bounce-in delay-300 hover:transform hover:scale-105 transition-all duration-300 cursor-pointer interactive-btn">
+      <div class="w-12 h-12 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-4 text-2xl animate-float" style="animation-delay: 0.4s;">🎮</div>
+      <div class="text-3xl font-bold text-ink dark:text-dark-text animate-pulse-slow" style="animation-delay: 0.6s;">{{ best_game_score }}</div>
+      <div class="text-steel dark:text-dark-text-secondary text-sm mt-1">Best Game Score</div>
     </div>
 
-    <!-- Badges -->
-    <div class="bg-white border border-mist rounded-3xl p-6 animate-fade-up delay-400">
-      <div class="w-10 h-10 rounded-2xl bg-teal-500/10 flex items-center justify-center mb-4 text-xl">🏅</div>
-      <div class="text-3xl font-semibold text-ink">{{ stats.badges | length }}</div>
-      <div class="text-steel text-sm mt-1">Badges Earned</div>
+    <!-- Total Score -->
+    <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-6 animate-bounce-in delay-400 hover:transform hover:scale-105 transition-all duration-300 cursor-pointer interactive-btn">
+      <div class="w-12 h-12 rounded-2xl bg-teal-500/10 flex items-center justify-center mb-4 text-2xl animate-float" style="animation-delay: 0.6s;">🏆</div>
+      <div class="text-3xl font-bold text-ink dark:text-dark-text animate-pulse-slow" style="animation-delay: 0.8s;">{{ current_user.score }}</div>
+      <div class="text-steel dark:text-dark-text-secondary text-sm mt-1">Total Score</div>
     </div>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
 
     <!-- Progress Card -->
-    <div class="md:col-span-3 bg-white border border-mist rounded-3xl p-8 animate-fade-up delay-200">
-      <h2 class="font-semibold text-ink mb-6">Overall Progress</h2>
+    <div class="md:col-span-3 glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-8 animate-slide-in-left delay-200">
+      <h2 class="font-semibold text-ink dark:text-dark-text mb-6">Overall Progress</h2>
 
       <div class="flex items-end gap-3 mb-3">
-        <span class="text-4xl font-semibold text-ink">{{ progress }}%</span>
-        <span class="text-steel text-sm mb-1">of curriculum complete</span>
+        <span class="text-4xl font-bold text-ink dark:text-dark-text animate-pulse-slow">{{ progress }}%</span>
+        <span class="text-steel dark:text-dark-text-secondary text-sm mb-1">of curriculum complete</span>
       </div>
 
-      <div class="bg-mist rounded-full h-2 mb-8">
-        <div class="bg-accent rounded-full h-2 transition-all duration-1000" id="main-progress" style="width: 0%"></div>
+      <div class="bg-mist dark:bg-dark-border rounded-full h-3 mb-8 overflow-hidden">
+        <div class="bg-gradient-to-r from-accent to-glow dark:from-dark-accent dark:to-dark-glow rounded-full h-3 transition-all duration-1000 animate-glow" id="main-progress" style="width: 0%"></div>
       </div>
 
-      <!-- Module breakdown -->
+      <!-- Interactive Module breakdown -->
       <div class="space-y-4">
-        <div>
-          <div class="flex justify-between text-sm mb-1.5"><span class="text-ink font-medium">Neural Networks</span><span class="text-steel">100%</span></div>
-          <div class="bg-mist rounded-full h-1.5"><div class="bg-green-400 h-1.5 rounded-full" style="width:100%"></div></div>
+        {% for module in modules %}
+        {% set completed = module.id|string in user_progress %}
+        <div class="group cursor-pointer interactive-btn p-3 rounded-xl hover:bg-mist dark:hover:bg-dark-border/50 transition-all duration-300" onclick="window.location.href='{{ url_for('module_detail', module_id=module.id) }}'">
+          <div class="flex justify-between text-sm mb-2">
+            <span class="text-ink dark:text-dark-text font-medium group-hover:text-accent dark:group-hover:text-dark-accent transition-colors">{{ module.title }}</span>
+            <span class="text-steel dark:text-dark-text-secondary">{{ '100%' if completed else '0%' }}</span>
+          </div>
+          <div class="bg-mist dark:bg-dark-border rounded-full h-2 overflow-hidden">
+            <div class="bg-gradient-to-r {{ 'from-green-400 to-green-500' if completed else 'from-mist to-steel dark:from-dark-border dark:to-dark-text-secondary' }} h-2 rounded-full transition-all duration-500 group-hover:animate-pulse" style="width:{{ '100%' if completed else '0%' }}"></div>
+          </div>
         </div>
-        <div>
-          <div class="flex justify-between text-sm mb-1.5"><span class="text-ink font-medium">Prompt Engineering</span><span class="text-steel">100%</span></div>
-          <div class="bg-mist rounded-full h-1.5"><div class="bg-green-400 h-1.5 rounded-full" style="width:100%"></div></div>
+        {% endfor %}
+        {% if not modules %}
+        <div class="text-center py-8">
+          <div class="text-4xl mb-4">📚</div>
+          <p class="text-steel dark:text-dark-text-secondary">No modules available yet. Check back soon!</p>
         </div>
-        <div>
-          <div class="flex justify-between text-sm mb-1.5"><span class="text-ink font-medium">Computer Vision</span><span class="text-steel">100%</span></div>
-          <div class="bg-mist rounded-full h-1.5"><div class="bg-green-400 h-1.5 rounded-full" style="width:100%"></div></div>
-        </div>
-        <div>
-          <div class="flex justify-between text-sm mb-1.5"><span class="text-ink font-medium">Ethics in AI</span><span class="text-steel">100%</span></div>
-          <div class="bg-mist rounded-full h-1.5"><div class="bg-green-400 h-1.5 rounded-full" style="width:100%"></div></div>
-        </div>
-        <div>
-          <div class="flex justify-between text-sm mb-1.5"><span class="text-ink font-medium">Transformer Architecture</span><span class="text-steel">40%</span></div>
-          <div class="bg-mist rounded-full h-1.5"><div class="bg-accent h-1.5 rounded-full" style="width:40%"></div></div>
-        </div>
-        <div>
-          <div class="flex justify-between text-sm mb-1.5"><span class="text-ink font-medium">Reinforcement Learning</span><span class="text-steel">0%</span></div>
-          <div class="bg-mist rounded-full h-1.5"><div class="bg-mist h-1.5 rounded-full" style="width:0%"></div></div>
-        </div>
+        {% endif %}
       </div>
     </div>
 
     <!-- Right Column -->
     <div class="md:col-span-2 flex flex-col gap-5">
 
-      <!-- Badges -->
-      <div class="bg-white border border-mist rounded-3xl p-7 animate-fade-up delay-300">
-        <h2 class="font-semibold text-ink mb-5">Badges</h2>
-        <div class="flex flex-wrap gap-2">
-          {% for badge in stats.badges %}
-          <span class="text-xs font-medium px-3 py-1.5 bg-accent/10 text-accent rounded-full border border-accent/20">{{ badge }}</span>
-          {% endfor %}
-          <span class="text-xs font-medium px-3 py-1.5 bg-fog text-steel rounded-full border border-mist opacity-50">🔒 Speed Runner</span>
-          <span class="text-xs font-medium px-3 py-1.5 bg-fog text-steel rounded-full border border-mist opacity-50">🔒 Perfect Score</span>
+      <!-- Interactive Badges -->
+      <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-7 animate-slide-in-right delay-300">
+        <h2 class="font-semibold text-ink dark:text-dark-text mb-5">Achievements</h2>
+        <div class="flex flex-wrap gap-3">
+          {% if current_user.score > 50 %}
+          <span class="interactive-btn text-xs font-medium px-4 py-2 bg-gradient-to-r from-accent to-glow text-white rounded-full border border-accent/20 animate-bounce-in delay-100 hover:transform hover:scale-110 transition-all duration-300 cursor-pointer">🏆 Quiz Master</span>
+          {% endif %}
+          {% if best_game_score > 50 %}
+          <span class="interactive-btn text-xs font-medium px-4 py-2 bg-gradient-to-r from-violet-500 to-purple-500 text-white rounded-full border border-violet-500/20 animate-bounce-in delay-200 hover:transform hover:scale-110 transition-all duration-300 cursor-pointer">🎮 Game Champion</span>
+          {% endif %}
+          {% if progress == 100 %}
+          <span class="interactive-btn text-xs font-medium px-4 py-2 bg-gradient-to-r from-green-400 to-green-500 text-white rounded-full border border-green-400/20 animate-bounce-in delay-300 hover:transform hover:scale-110 transition-all duration-300 cursor-pointer">🎓 Course Complete</span>
+          {% endif %}
+          <span class="text-xs font-medium px-4 py-2 bg-mist dark:bg-dark-border text-steel dark:text-dark-text-secondary rounded-full border border-mist dark:border-dark-border opacity-60 animate-fade-in delay-400">🔒 Speed Runner</span>
+          <span class="text-xs font-medium px-4 py-2 bg-mist dark:bg-dark-border text-steel dark:text-dark-text-secondary rounded-full border border-mist dark:border-dark-border opacity-60 animate-fade-in delay-500">🔒 Perfect Score</span>
         </div>
       </div>
 
-      <!-- Recent Activity -->
-      <div class="bg-white border border-mist rounded-3xl p-7 animate-fade-up delay-400 flex-1">
-        <h2 class="font-semibold text-ink mb-5">Recent Activity</h2>
+      <!-- Interactive Recent Activity -->
+      <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-7 animate-slide-in-right delay-400 flex-1">
+        <h2 class="font-semibold text-ink dark:text-dark-text mb-5">Recent Activity</h2>
         <div class="space-y-4">
-          {% for activity in stats.recent_activity %}
-          <div class="flex items-start gap-3">
-            <div class="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0"></div>
+          <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-mist dark:hover:bg-dark-border/30 transition-all duration-300 cursor-pointer interactive-btn">
+            <div class="w-2 h-2 rounded-full bg-accent dark:bg-dark-accent mt-2 flex-shrink-0 animate-pulse"></div>
             <div>
-              <p class="text-sm text-ink font-medium">{{ activity.action }} <span class="font-normal text-steel">{{ activity.item }}</span></p>
-              <p class="text-xs text-steel mt-0.5">{{ activity.time }}</p>
+              <p class="text-sm text-ink dark:text-dark-text font-medium">Welcome to AIML Platform</p>
+              <p class="text-xs text-steel dark:text-dark-text-secondary mt-0.5">Just now</p>
             </div>
           </div>
-          {% endfor %}
+          {% if progress > 0 %}
+          <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-mist dark:hover:bg-dark-border/30 transition-all duration-300 cursor-pointer interactive-btn">
+            <div class="w-2 h-2 rounded-full bg-green-400 mt-2 flex-shrink-0 animate-pulse" style="animation-delay: 0.5s;"></div>
+            <div>
+              <p class="text-sm text-ink dark:text-dark-text font-medium">Started learning journey</p>
+              <p class="text-xs text-steel dark:text-dark-text-secondary mt-0.5">Today</p>
+            </div>
+          </div>
+          {% endif %}
+          {% if current_user.score > 0 %}
+          <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-mist dark:hover:bg-dark-border/30 transition-all duration-300 cursor-pointer interactive-btn">
+            <div class="w-2 h-2 rounded-full bg-violet-500 mt-2 flex-shrink-0 animate-pulse" style="animation-delay: 1s;"></div>
+            <div>
+              <p class="text-sm text-ink dark:text-dark-text font-medium">Scored {{ current_user.score }} points</p>
+              <p class="text-xs text-steel dark:text-dark-text-secondary mt-0.5">Recent</p>
+            </div>
+          </div>
+          {% endif %}
         </div>
       </div>
 
     </div>
   </div>
 
-  <!-- CTA row -->
-  <div class="mt-6 bg-fog border border-mist rounded-3xl p-6 flex items-center justify-between animate-fade-up delay-500">
-    <div>
-      <p class="font-semibold text-ink">Continue where you left off</p>
-      <p class="text-steel text-sm mt-0.5">Transformer Architecture · 40% complete</p>
+  <!-- Interactive CTA row -->
+  <div class="mt-8 glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between animate-bounce-in delay-500 hover:transform hover:scale-102 transition-all duration-300">
+    <div class="mb-4 md:mb-0">
+      <p class="font-bold text-ink dark:text-dark-text text-lg">Ready to continue learning?</p>
+      <p class="text-steel dark:text-dark-text-secondary text-sm mt-1">
+        {% if progress < 100 %}
+          {{ modules|length - (modules|selectattr('id', 'in', user_progress|list)|list|length) }} modules left to complete
+        {% else %}
+          🎉 Congratulations! You've completed all modules!
+        {% endif %}
+      </p>
     </div>
-    <a href="/learn" class="bg-ink text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-accent transition-colors">
-      Resume →
-    </a>
+    <div class="flex gap-3">
+      <a href="{{ url_for('modules') }}" class="interactive-btn bg-accent dark:bg-dark-accent text-white font-semibold px-6 py-3 rounded-full hover:bg-glow dark:hover:bg-dark-glow transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+        📚 Continue Learning
+      </a>
+      <a href="{{ url_for('playground') }}" class="interactive-btn bg-transparent border-2 border-accent dark:border-dark-accent text-accent dark:text-dark-accent font-semibold px-6 py-3 rounded-full hover:bg-accent dark:hover:bg-dark-accent hover:text-white dark:hover:text-dark-text transition-all duration-300 transform hover:scale-105">
+        ⚡ Practice Code
+      </a>
+    </div>
   </div>
 
 </section>
 
 <script>
-  // Animate progress bar on load
+  // Animate progress bar on load with smooth animation
   setTimeout(() => {
-    document.getElementById('main-progress').style.width = '{{ progress }}%';
+    const progressBar = document.getElementById('main-progress');
+    progressBar.style.width = '{{ progress }}%';
+    progressBar.style.transition = 'width 2s cubic-bezier(0.4, 0, 0.2, 1)';
   }, 300);
+
+  // Add interactive hover effects
+  document.querySelectorAll('.interactive-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transform = 'scale(1.05) translateY(-2px)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'scale(1) translateY(0)';
+    });
+  });
+
+  // Add click animations
+  document.querySelectorAll('.interactive-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+    });
+  });
 </script>
 {% endblock %}

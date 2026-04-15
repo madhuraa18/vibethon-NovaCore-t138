@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Register - AIML Learning Platform{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-white dark:bg-dark-bg transition-colors duration-300">
+  <div class="max-w-md w-full space-y-8 glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-8 animate-fade-up">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-ink dark:text-dark-text">
+        Create your account
+      </h2>
+      <p class="mt-2 text-center text-sm text-steel dark:text-dark-text-secondary">
+        Join thousands of learners in your AIML journey
+      </p>
+    </div>
+    <form class="mt-8 space-y-6" method="POST">
+      <div class="space-y-4">
+        <div>
+          <label for="username" class="block text-sm font-medium text-ink dark:text-dark-text mb-2">Username</label>
+          <input id="username" name="username" type="text" required class="appearance-none relative block w-full px-4 py-3 border border-mist dark:border-dark-border placeholder-steel dark:placeholder-dark-text-secondary text-ink dark:text-dark-text rounded-xl focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-dark-accent focus:border-transparent bg-white dark:bg-dark-bg transition-all duration-300 hover:border-accent dark:hover:border-dark-accent">
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-medium text-ink dark:text-dark-text mb-2">Email</label>
+          <input id="email" name="email" type="email" required class="appearance-none relative block w-full px-4 py-3 border border-mist dark:border-dark-border placeholder-steel dark:placeholder-dark-text-secondary text-ink dark:text-dark-text rounded-xl focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-dark-accent focus:border-transparent bg-white dark:bg-dark-bg transition-all duration-300 hover:border-accent dark:hover:border-dark-accent">
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium text-ink dark:text-dark-text mb-2">Password</label>
+          <input id="password" name="password" type="password" required class="appearance-none relative block w-full px-4 py-3 border border-mist dark:border-dark-border placeholder-steel dark:placeholder-dark-text-secondary text-ink dark:text-dark-text rounded-xl focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-dark-accent focus:border-transparent bg-white dark:bg-dark-bg transition-all duration-300 hover:border-accent dark:hover:border-dark-accent">
+        </div>
+      </div>
+
+      <div>
+        <button type="submit" class="interactive-btn group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-accent dark:bg-dark-accent hover:bg-glow dark:hover:bg-dark-glow focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent dark:focus:ring-dark-accent transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+          <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+            <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+            </svg>
+          </span>
+          Create Account
+        </button>
+      </div>
+
+      <div class="text-center">
+        <a href="{{ url_for('login') }}" class="font-medium text-accent dark:text-dark-accent hover:text-glow dark:hover:text-dark-glow transition-colors duration-300">
+          Already have an account? Sign in →
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Add interactive hover effects
+  document.querySelectorAll('.interactive-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transform = 'scale(1.02) translateY(-1px)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'scale(1) translateY(0)';
+    });
+  });
+
+  // Add click animations
+  document.querySelectorAll('.interactive-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.style.transform = 'scale(0.98)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+    });
+  });
+</script>
+{% endblock %}

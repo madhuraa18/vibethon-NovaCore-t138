@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Decision Tree Game - AIML Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 bg-white dark:bg-dark-bg transition-colors duration-300 min-h-screen">
+  <div class="mb-8 animate-fade-up">
+    <p class="text-accent dark:text-dark-accent text-sm font-medium mb-2 uppercase tracking-widest">Interactive Game</p>
+    <h1 class="text-4xl font-bold mb-4 text-ink dark:text-dark-text">Decision Tree Split Game</h1>
+    <p class="text-steel dark:text-dark-text-secondary text-lg">Learn decision tree algorithms by choosing the best features to split your dataset!</p>
+  </div>
+
+  <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-8 animate-fade-up delay-100">
+    <div id="game-area">
+      <h2 class="text-2xl font-semibold mb-4 text-ink dark:text-dark-text">Dataset</h2>
+      <div class="mb-6 overflow-x-auto">
+        <table class="w-full border-collapse border border-mist dark:border-dark-border rounded-xl overflow-hidden">
+          <thead class="bg-mist dark:bg-dark-border">
+            <tr>
+              <th class="border border-mist dark:border-dark-border px-4 py-3 text-left text-xs font-medium text-steel dark:text-dark-text-secondary uppercase tracking-wider">Age</th>
+              <th class="border border-mist dark:border-dark-border px-4 py-3 text-left text-xs font-medium text-steel dark:text-dark-text-secondary uppercase tracking-wider">Income</th>
+              <th class="border border-mist dark:border-dark-border px-4 py-3 text-left text-xs font-medium text-steel dark:text-dark-text-secondary uppercase tracking-wider">Student</th>
+              <th class="border border-mist dark:border-dark-border px-4 py-3 text-left text-xs font-medium text-steel dark:text-dark-text-secondary uppercase tracking-wider">Buys Computer</th>
+            </tr>
+          </thead>
+          <tbody id="dataset" class="bg-white dark:bg-dark-bg">
+            <!-- Dataset will be populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-semibold mb-4 text-ink dark:text-dark-text">Choose the best feature to split on:</h2>
+      <div class="flex flex-wrap gap-4 mb-6">
+        <button class="feature-btn interactive-btn bg-blue-500 text-white px-6 py-3 rounded-xl hover:bg-blue-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105" data-feature="age">Age</button>
+        <button class="feature-btn interactive-btn bg-green-500 text-white px-6 py-3 rounded-xl hover:bg-green-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105" data-feature="income">Income</button>
+        <button class="feature-btn interactive-btn bg-yellow-500 text-white px-6 py-3 rounded-xl hover:bg-yellow-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105" data-feature="student">Student</button>
+      </div>
+
+      <div id="result" class="p-4 bg-gray-100 dark:bg-dark-border rounded-xl hidden">
+        <h3 class="text-lg font-semibold text-ink dark:text-dark-text">Result:</h3>
+        <p id="result-text" class="text-steel dark:text-dark-text-secondary"></p>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <p class="text-lg text-ink dark:text-dark-text">Score: <span id="score" class="font-bold text-accent dark:text-dark-accent">0</span></p>
+          <button id="next-round" class="interactive-btn bg-accent dark:bg-dark-accent text-white font-semibold px-4 py-2 rounded-lg hover:bg-glow dark:hover:bg-dark-glow transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 hidden">Next Round</button>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="interactive-btn text-accent dark:text-dark-accent hover:text-glow dark:hover:text-dark-glow transition-colors duration-300">← Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let score = 0;
+let currentDataset = [];
+let bestFeature = '';
+
+function generateDataset() {
+  const datasets = [
+    [
+      { age: '<30', income: 'high', student: 'no', buys: 'no' },
+      { age: '<30', income: 'high', student: 'yes', buys: 'no' },
+      { age: '30-40', income: 'high', student: 'no', buys: 'yes' },
+      { age: '>40', income: 'medium', student: 'no', buys: 'yes' },
+      { age: '>40', income: 'low', student: 'yes', buys: 'yes' },
+      { age: '>40', income: 'low', student: 'no', buys: 'no' },
+      { age: '30-40', income: 'low', student: 'yes', buys: 'yes' },
+      { age: '<30', income: 'medium', student: 'no', buys: 'no' },
+      { age: '<30', income: 'low', student: 'yes', buys: 'yes' },
+      { age: '>40', income: 'medium', student: 'yes', buys: 'yes' }
+    ]
+  ];
+
+  currentDataset = datasets[Math.floor(Math.random() * datasets.length)];
+  bestFeature = 'age'; // For simplicity, age is often the best first split
+
+  const tbody = document.getElementById('dataset');
+  tbody.innerHTML = '';
+  currentDataset.forEach(row => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="border border-gray-300 px-4 py-2">${row.age}</td>
+      <td class="border border-gray-300 px-4 py-2">${row.income}</td>
+      <td class="border border-gray-300 px-4 py-2">${row.student}</td>
+      <td class="border border-gray-300 px-4 py-2">${row.buys}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function checkSplit(feature) {
+  const resultDiv = document.getElementById('result');
+  const resultText = document.getElementById('result-text');
+  const nextBtn = document.getElementById('next-round');
+
+  if (feature === bestFeature) {
+    resultText.textContent = `Great choice! Splitting on ${feature} gives the best information gain.`;
+    score += 10;
+  } else {
+    resultText.textContent = `Not the best choice. Splitting on ${bestFeature} would be better for this dataset.`;
+    score += 5;
+  }
+
+  document.getElementById('score').textContent = score;
+  resultDiv.classList.remove('hidden');
+  nextBtn.classList.remove('hidden');
+
+  // Disable buttons
+  document.querySelectorAll('.feature-btn').forEach(btn => btn.disabled = true);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  generateDataset();
+
+  document.querySelectorAll('.feature-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const feature = e.target.dataset.feature;
+      checkSplit(feature);
+    });
+  });
+
+  document.getElementById('next-round').addEventListener('click', () => {
+    generateDataset();
+    document.getElementById('result').classList.add('hidden');
+    document.getElementById('next-round').classList.add('hidden');
+    document.querySelectorAll('.feature-btn').forEach(btn => btn.disabled = false);
+  });
+});
+</script>
+{% endblock %}

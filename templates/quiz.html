@@ -10,6 +10,8 @@
     <p class="text-steel text-lg font-light">{{ questions | length }} questions. Instant explanations. How well do you know AI?</p>
   </div>
 
+  {% if questions %}
+
   <!-- Progress bar -->
   <div class="bg-mist rounded-full h-1 mb-10 animate-fade-up delay-100">
     <div id="progress-bar" class="bg-accent h-1 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -30,16 +32,16 @@
         <h2 class="font-semibold text-xl text-ink mb-7 leading-snug">{{ q.question }}</h2>
 
         <div class="space-y-3" id="options-{{ loop.index0 }}">
-          {% for opt in q.options %}
+          {% for opt in q.parsed_options %}
           <button
             class="option-btn w-full text-left px-5 py-4 rounded-2xl border border-mist hover:border-accent hover:bg-accent/5 transition-all text-sm font-medium text-ink"
-            data-qidx="{{ loop.index0 - 1 }}"
+            data-qidx="{{ loop.index0 }}"
             data-aidx="{{ loop.index0 }}"
-            data-correct="{{ q.answer }}"
-            data-mine="{{ loop.index0 - 1 }}"
-            onclick="selectAnswer(this, {{ loop.index0 - 1 }}, {{ loop.index0 }})">
+            data-correct="{{ q.correct_answer }}"
+            data-mine="{{ loop.index0 }}"
+            onclick="selectAnswer(this, {{ loop.index0 }}, {{ loop.index0 }})">
             <span class="inline-flex items-center gap-3">
-              <span class="w-6 h-6 rounded-full border border-mist flex items-center justify-center text-xs text-steel option-circle">{{ ['A','B','C','D'][loop.index0-1] }}</span>
+              <span class="w-6 h-6 rounded-full border border-mist flex items-center justify-center text-xs text-steel option-circle">{{ ['A','B','C','D'][loop.index0] }}</span>
               {{ opt }}
             </span>
           </button>
@@ -62,6 +64,14 @@
       </div>
     </div>
     {% endfor %}
+    {% else %}
+    <div class="text-center py-12">
+      <div class="text-6xl mb-4">❓</div>
+      <h2 class="text-2xl font-semibold text-ink mb-4">No Questions Available</h2>
+      <p class="text-steel mb-6">This quiz doesn't have any questions yet. Check back later!</p>
+      <a href="{{ url_for('modules') }}" class="bg-accent text-white px-6 py-3 rounded-full hover:bg-glow transition-colors">Back to Modules</a>
+    </div>
+    {% endif %}
 
     <!-- Results Screen -->
     <div id="results-screen" class="hidden">

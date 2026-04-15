@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Quiz Demo - AIML Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 bg-white dark:bg-dark-bg transition-colors duration-300 min-h-screen">
+  <div class="mb-8 animate-fade-up">
+    <p class="text-accent dark:text-dark-accent text-sm font-medium mb-2 uppercase tracking-widest">Interactive Demo</p>
+    <h1 class="text-4xl font-bold mb-4 text-ink dark:text-dark-text">AI Quiz Demo</h1>
+    <p class="text-steel dark:text-dark-text-secondary text-lg">Test your AI knowledge with this interactive quiz. Sign up to unlock the full learning experience!</p>
+  </div>
+
+  <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-8 animate-fade-up delay-100">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-semibold mb-4 text-ink dark:text-dark-text">Sample Question</h2>
+      <p class="text-steel dark:text-dark-text-secondary mb-6">What type of machine learning uses labeled training data?</p>
+
+      <div class="space-y-3 max-w-md mx-auto">
+        <button class="interactive-btn w-full text-left px-5 py-4 rounded-xl border border-mist dark:border-dark-border hover:border-accent dark:hover:border-dark-accent hover:bg-accent/5 dark:hover:bg-dark-accent/10 transition-all text-sm font-medium text-ink dark:text-dark-text">
+          <span class="inline-flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full border border-mist dark:border-dark-border flex items-center justify-center text-xs text-steel dark:text-dark-text-secondary">A</span>
+            Supervised Learning
+          </span>
+        </button>
+        <button class="interactive-btn w-full text-left px-5 py-4 rounded-xl border border-mist dark:border-dark-border hover:border-accent dark:hover:border-dark-accent hover:bg-accent/5 dark:hover:bg-dark-accent/10 transition-all text-sm font-medium text-ink dark:text-dark-text">
+          <span class="inline-flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full border border-mist dark:border-dark-border flex items-center justify-center text-xs text-steel dark:text-dark-text-secondary">B</span>
+            Unsupervised Learning
+          </span>
+        </button>
+        <button class="interactive-btn w-full text-left px-5 py-4 rounded-xl border border-mist dark:border-dark-border hover:border-accent dark:hover:border-dark-accent hover:bg-accent/5 dark:hover:bg-dark-accent/10 transition-all text-sm font-medium text-ink dark:text-dark-text">
+          <span class="inline-flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full border border-mist dark:border-dark-border flex items-center justify-center text-xs text-steel dark:text-dark-text-secondary">C</span>
+            Reinforcement Learning
+          </span>
+        </button>
+      </div>
+
+      <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl hidden" id="explanation">
+        <p class="text-sm text-blue-800 dark:text-blue-200 font-medium mb-1">💡 Correct! Supervised learning uses labeled data.</p>
+        <p class="text-sm text-blue-700 dark:text-blue-300 leading-relaxed">This is the foundation of many AI applications like image recognition and spam detection.</p>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <p class="text-steel dark:text-dark-text-secondary mb-6">Want to take real quizzes and track your progress?</p>
+      <div class="flex justify-center gap-3">
+        <a href="{{ url_for('register') }}" class="interactive-btn bg-accent dark:bg-dark-accent text-white font-semibold px-6 py-3 rounded-xl hover:bg-glow dark:hover:bg-dark-glow transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+          🚀 Sign Up Free
+        </a>
+        <a href="{{ url_for('login') }}" class="interactive-btn bg-transparent border-2 border-accent dark:border-dark-accent text-accent dark:text-dark-accent font-semibold px-6 py-3 rounded-xl hover:bg-accent dark:hover:bg-dark-accent hover:text-white dark:hover:text-dark-text transition-all duration-300 transform hover:scale-105">
+          Already have an account?
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Add interactive hover effects
+  document.querySelectorAll('.interactive-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transform = 'scale(1.02) translateY(-1px)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'scale(1) translateY(0)';
+    });
+  });
+
+  // Add click animations
+  document.querySelectorAll('.interactive-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.style.transform = 'scale(0.98)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+    });
+  });
+
+  // Demo interaction
+  document.querySelectorAll('.interactive-btn').forEach((btn, index) => {
+    if (index < 3) { // Only for the answer buttons
+      btn.addEventListener('click', function() {
+        // Reset all buttons
+        document.querySelectorAll('.interactive-btn').forEach(b => {
+          b.classList.remove('bg-green-50', 'dark:bg-green-900/20', 'border-green-300', 'dark:border-green-700');
+          b.classList.add('border-mist', 'dark:border-dark-border');
+        });
+
+        if (index === 0) { // Correct answer
+          this.classList.remove('border-mist', 'dark:border-dark-border');
+          this.classList.add('bg-green-50', 'dark:bg-green-900/20', 'border-green-300', 'dark:border-green-700');
+          document.getElementById('explanation').classList.remove('hidden');
+        } else {
+          this.classList.remove('border-mist', 'dark:border-dark-border');
+          this.classList.add('bg-red-50', 'dark:bg-red-900/20', 'border-red-300', 'dark:border-red-700');
+          setTimeout(() => {
+            alert('Not quite! Try again or sign up to see the correct answer.');
+          }, 500);
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

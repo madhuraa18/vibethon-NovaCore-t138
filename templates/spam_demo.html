@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Spam Detection Demo - AIML Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 bg-white dark:bg-dark-bg transition-colors duration-300 min-h-screen">
+  <div class="mb-8 animate-fade-up">
+    <p class="text-accent dark:text-dark-accent text-sm font-medium mb-2 uppercase tracking-widest">ML Demo</p>
+    <h1 class="text-4xl font-bold mb-4 text-ink dark:text-dark-text">Spam Detection Demo</h1>
+    <p class="text-steel dark:text-dark-text-secondary text-lg">Test our trained Naive Bayes classifier on real messages. See how machine learning can identify spam!</p>
+  </div>
+
+  <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-8 animate-fade-up delay-100">
+    <div class="mb-6">
+      <label for="message" class="block text-sm font-medium mb-2 text-ink dark:text-dark-text">Message:</label>
+      <textarea id="message" rows="4" class="w-full p-4 border border-mist dark:border-dark-border rounded-xl bg-white dark:bg-dark-bg text-ink dark:text-dark-text placeholder-steel dark:placeholder-dark-text-secondary focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-dark-accent focus:border-transparent transition-all duration-300" placeholder="Type your message here..."></textarea>
+    </div>
+
+    <button id="predict-btn" class="interactive-btn bg-accent dark:bg-dark-accent text-white font-semibold px-6 py-3 rounded-xl hover:bg-glow dark:hover:bg-dark-glow transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 mb-6">
+      🔍 Check for Spam
+    </button>
+
+    <div id="result" class="p-4 bg-gray-100 dark:bg-dark-border rounded-xl hidden">
+      <h3 class="text-lg font-semibold text-ink dark:text-dark-text">Prediction:</h3>
+      <p id="result-text" class="text-xl font-bold"></p>
+    </div>
+
+    <div class="mt-6 flex justify-center">
+      <a href="{{ url_for('dashboard') }}" class="interactive-btn text-accent dark:text-dark-accent hover:text-glow dark:hover:text-dark-glow transition-colors duration-300">← Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('predict-btn').addEventListener('click', async () => {
+  const message = document.getElementById('message').value;
+  const resultDiv = document.getElementById('result');
+  const resultText = document.getElementById('result-text');
+  const predictBtn = document.getElementById('predict-btn');
+
+  if (!message.trim()) {
+    alert('Please enter a message');
+    return;
+  }
+
+  predictBtn.disabled = true;
+  predictBtn.textContent = 'Analyzing...';
+  resultDiv.classList.add('hidden');
+
+  try {
+    const response = await fetch('/predict_spam', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ text: message }),
+    });
+
+    const result = await response.json();
+    resultText.textContent = result.prediction;
+    resultDiv.classList.remove('hidden');
+
+    // Color code the result
+    resultText.className = result.prediction.includes('Spam') ?
+      'text-xl font-bold text-red-600 dark:text-red-400' :
+      'text-xl font-bold text-green-600 dark:text-green-400';
+
+  } catch (error) {
+    resultText.textContent = 'Error: ' + error.message;
+    resultText.className = 'text-xl font-bold text-red-600 dark:text-red-400';
+    resultDiv.classList.remove('hidden');
+  } finally {
+    predictBtn.disabled = false;
+    predictBtn.textContent = '🔍 Check for Spam';
+  }
+});
+
+// Add interactive hover effects
+document.querySelectorAll('.interactive-btn').forEach(btn => {
+  btn.addEventListener('mouseenter', () => {
+    btn.style.transform = 'scale(1.02) translateY(-1px)';
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'scale(1) translateY(0)';
+  });
+});
+
+// Add click animations
+document.querySelectorAll('.interactive-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.style.transform = 'scale(0.98)';
+    setTimeout(() => {
+      this.style.transform = 'scale(1)';
+    }, 150);
+  });
+});
+</script>
+{% endblock %}

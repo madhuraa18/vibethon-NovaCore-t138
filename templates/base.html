@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -16,62 +17,191 @@
             sans: ['DM Sans', 'sans-serif'],
           },
           colors: {
+            // Light theme
             ink: '#0f0f11',
             fog: '#f5f5f7',
             mist: '#e8e8ed',
             steel: '#86868b',
             accent: '#5856d6',
             glow: '#7c7aff',
+            // Dark theme
+            'dark-bg': '#0a0a0a',
+            'dark-card': '#1a1a1a',
+            'dark-border': '#2a2a2a',
+            'dark-text': '#e5e5e5',
+            'dark-text-secondary': '#a3a3a3',
+            'dark-accent': '#6366f1',
+            'dark-glow': '#818cf8',
           },
           animation: {
             'fade-up': 'fadeUp 0.6s ease forwards',
             'fade-in': 'fadeIn 0.4s ease forwards',
+            'slide-in-left': 'slideInLeft 0.5s ease forwards',
+            'slide-in-right': 'slideInRight 0.5s ease forwards',
+            'bounce-in': 'bounceIn 0.6s ease forwards',
+            'scale-in': 'scaleIn 0.4s ease forwards',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
           },
           keyframes: {
             fadeUp: { '0%': { opacity: 0, transform: 'translateY(18px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
             fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+            slideInLeft: { '0%': { opacity: 0, transform: 'translateX(-30px)' }, '100%': { opacity: 1, transform: 'translateX(0)' } },
+            slideInRight: { '0%': { opacity: 0, transform: 'translateX(30px)' }, '100%': { opacity: 1, transform: 'translateX(0)' } },
+            bounceIn: { '0%': { opacity: 0, transform: 'scale(0.3)' }, '50%': { opacity: 1, transform: 'scale(1.05)' }, '70%': { transform: 'scale(0.9)' }, '100%': { opacity: 1, transform: 'scale(1)' } },
+            scaleIn: { '0%': { opacity: 0, transform: 'scale(0.8)' }, '100%': { opacity: 1, transform: 'scale(1)' } },
+            glow: { '0%': { boxShadow: '0 0 20px rgba(99, 102, 241, 0.5)' }, '100%': { boxShadow: '0 0 30px rgba(99, 102, 241, 0.8)' } },
+            float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-10px)' } },
           }
         }
       }
     }
   </script>
   <style>
-    body { font-family: 'DM Sans', sans-serif; background: #f5f5f7; color: #0f0f11; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f5f7;
+      color: #0f0f11;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .dark body {
+      background: #0a0a0a;
+      color: #e5e5e5;
+    }
     .font-serif { font-family: 'Instrument Serif', Georgia, serif; }
-    .glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.5); }
-    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
-    .nav-link { position: relative; }
-    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: #5856d6; transition: width 0.25s ease; }
-    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .glass {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: all 0.3s ease;
+    }
+    .dark .glass {
+      background: rgba(26,26,26,0.8);
+      border: 1px solid rgba(42,42,42,0.5);
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    }
+    .dark .card-hover:hover {
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #5856d6, #7c7aff);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 1px;
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+    .interactive-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .interactive-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(88, 86, 214, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+    .interactive-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
     .delay-100 { animation-delay: 0.1s; opacity: 0; }
     .delay-200 { animation-delay: 0.2s; opacity: 0; }
     .delay-300 { animation-delay: 0.3s; opacity: 0; }
     .delay-400 { animation-delay: 0.4s; opacity: 0; }
     .delay-500 { animation-delay: 0.5s; opacity: 0; }
+    .delay-600 { animation-delay: 0.6s; opacity: 0; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #3a3a3a;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #4a4a4a;
+    }
   </style>
   {% block head %}{% endblock %}
 </head>
 <body class="min-h-screen">
 
   <!-- Navbar -->
-  <nav class="glass fixed top-0 left-0 right-0 z-50 border-b border-white/40">
+  <nav class="glass fixed top-0 left-0 right-0 z-50 border-b border-white/40 dark:border-dark-border/40 animate-slide-in-left">
     <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2.5">
-        <div class="w-7 h-7 rounded-lg bg-accent flex items-center justify-center">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <div class="w-7 h-7 rounded-lg bg-accent dark:bg-dark-accent flex items-center justify-center transition-all duration-300 group-hover:animate-float">
           <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
           </svg>
         </div>
-        <span class="font-semibold text-ink text-sm tracking-tight">AI Playground</span>
+        <span class="font-semibold text-ink dark:text-dark-text text-sm tracking-tight transition-colors duration-300">AI Playground</span>
       </a>
 
       <div class="flex items-center gap-7">
-        <a href="/" class="nav-link text-sm font-medium text-steel hover:text-ink transition-colors {% if request.endpoint == 'index' %}text-ink active{% endif %}">Home</a>
-        <a href="/learn" class="nav-link text-sm font-medium text-steel hover:text-ink transition-colors {% if request.endpoint == 'learn' %}text-ink active{% endif %}">Learn</a>
-        <a href="/quiz" class="nav-link text-sm font-medium text-steel hover:text-ink transition-colors {% if request.endpoint == 'quiz' %}text-ink active{% endif %}">Quiz</a>
-        <a href="/dashboard" class="nav-link text-sm font-medium text-steel hover:text-ink transition-colors {% if request.endpoint == 'dashboard' %}text-ink active{% endif %}">Dashboard</a>
-        <a href="/learn" class="bg-ink text-white text-sm font-medium px-4 py-1.5 rounded-full hover:bg-accent transition-colors duration-200">Start Learning</a>
+        <a href="/" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors {% if request.endpoint == 'index' %}text-ink dark:text-dark-text active{% endif %}">Home</a>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('modules') }}" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">Modules</a>
+        <a href="{{ url_for('playground') }}" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">Playground</a>
+        <a href="{{ url_for('game') }}" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">Game</a>
+        <a href="{{ url_for('spam_demo') }}" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">ML Demo</a>
+        <a href="{{ url_for('leaderboard') }}" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">Leaderboard</a>
+        <a href="{{ url_for('dashboard') }}" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">Logout</a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-link text-sm font-medium text-steel dark:text-dark-text-secondary hover:text-accent dark:hover:text-dark-accent transition-colors">Register</a>
+        {% endif %}
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="w-8 h-8 rounded-full bg-mist dark:bg-dark-border flex items-center justify-center transition-all duration-300 hover:scale-110 interactive-btn">
+          <svg class="w-4 h-4 text-steel dark:text-dark-text-secondary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-4 h-4 text-steel dark:text-dark-text-secondary transition-colors hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
       </div>
     </div>
   </nav>
@@ -82,17 +212,77 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-mist mt-20 py-10">
+  <footer class="border-t border-mist dark:border-dark-border mt-20 py-10 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <span class="text-steel text-sm">© 2025 AI Learning Playground</span>
+      <span class="text-steel dark:text-dark-text-secondary text-sm">© 2025 AI Learning Playground</span>
       <div class="flex gap-6">
-        <a href="/" class="text-steel text-sm hover:text-ink transition-colors">Home</a>
-        <a href="/learn" class="text-steel text-sm hover:text-ink transition-colors">Learn</a>
-        <a href="/quiz" class="text-steel text-sm hover:text-ink transition-colors">Quiz</a>
-        <a href="/dashboard" class="text-steel text-sm hover:text-ink transition-colors">Dashboard</a>
+        <a href="/" class="text-steel dark:text-dark-text-secondary text-sm hover:text-accent dark:hover:text-dark-accent transition-colors">Home</a>
+        <a href="{{ url_for('modules') if current_user.is_authenticated else '/learn' }}" class="text-steel dark:text-dark-text-secondary text-sm hover:text-accent dark:hover:text-dark-accent transition-colors">Learn</a>
+        <a href="{{ url_for('playground') if current_user.is_authenticated else '/quiz' }}" class="text-steel dark:text-dark-text-secondary text-sm hover:text-accent dark:hover:text-dark-accent transition-colors">Practice</a>
+        <a href="{{ url_for('dashboard') if current_user.is_authenticated else '/' }}" class="text-steel dark:text-dark-text-secondary text-sm hover:text-accent dark:hover:text-dark-accent transition-colors">Dashboard</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    // Dark mode toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    const sunIcon = themeToggle.querySelector('svg:first-child');
+    const moonIcon = themeToggle.querySelector('svg:last-child');
+
+    // Check for saved theme preference or default to light mode
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark');
+      sunIcon.classList.add('hidden');
+      moonIcon.classList.remove('hidden');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+
+      if (isDark) {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+        localStorage.setItem('theme', 'light');
+      }
+    });
+
+    // Add interactive effects to buttons
+    document.querySelectorAll('.interactive-btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        btn.style.transform = 'scale(1.05)';
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'scale(1)';
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Add loading animation to page
+    window.addEventListener('load', () => {
+      document.body.classList.add('animate-fade-in');
+    });
+  </script>
 
 </body>
 </html>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Server Error - AIML Platform{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-white dark:bg-dark-bg transition-colors duration-300">
+  <div class="max-w-md w-full text-center glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-8 animate-fade-up">
+    <div class="text-6xl mb-4">⚠️</div>
+    <h1 class="text-3xl font-bold mb-4 text-ink dark:text-dark-text">Something went wrong</h1>
+    <p class="text-steel dark:text-dark-text-secondary mb-8">We're experiencing technical difficulties. Please try again later.</p>
+    <a href="{{ url_for('index') }}" class="interactive-btn bg-accent dark:bg-dark-accent text-white font-semibold px-6 py-3 rounded-xl hover:bg-glow dark:hover:bg-dark-glow transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+      🏠 Go Home
+    </a>
+  </div>
+</div>
+
+<script>
+  // Add interactive hover effects
+  document.querySelectorAll('.interactive-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transform = 'scale(1.02) translateY(-1px)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'scale(1) translateY(0)';
+    });
+  });
+
+  // Add click animations
+  document.querySelectorAll('.interactive-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.style.transform = 'scale(0.98)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+    });
+  });
+</script>
+{% endblock %}

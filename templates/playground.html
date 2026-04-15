@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Coding Playground - AIML Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-12 bg-white dark:bg-dark-bg transition-colors duration-300 min-h-screen">
+  <div class="mb-8 animate-fade-up">
+    <p class="text-accent dark:text-dark-accent text-sm font-medium mb-2 uppercase tracking-widest">Interactive Playground</p>
+    <h1 class="text-4xl font-bold mb-4 text-ink dark:text-dark-text">Python Coding Playground</h1>
+    <p class="text-steel dark:text-dark-text-secondary text-lg">Write, run, and experiment with Python code in real-time. Perfect for testing ML concepts!</p>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-8">
+    <div class="animate-slide-in-left">
+      <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-6">
+        <h2 class="text-2xl font-semibold mb-4 text-ink dark:text-dark-text">Code Editor</h2>
+        <textarea id="code-editor" class="w-full h-96 p-4 border border-mist dark:border-dark-border rounded-xl font-mono text-sm bg-white dark:bg-dark-bg text-ink dark:text-dark-text placeholder-steel dark:placeholder-dark-text-secondary focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-dark-accent focus:border-transparent transition-all duration-300" placeholder="Write your Python code here...">
+from sklearn.tree import DecisionTreeClassifier
+import numpy as np
+
+# Example code
+X = np.array([[0, 0], [1, 1]])
+y = np.array([0, 1])
+
+clf = DecisionTreeClassifier()
+clf.fit(X, y)
+
+print("Model trained!")
+print("Prediction for [0, 0]:", clf.predict([[0, 0]]))
+        </textarea>
+        <button id="run-btn" class="interactive-btn mt-4 bg-accent dark:bg-dark-accent text-white font-semibold px-6 py-3 rounded-xl hover:bg-glow dark:hover:bg-dark-glow transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+          ▶️ Run Code
+        </button>
+      </div>
+    </div>
+
+    <div class="animate-slide-in-right">
+      <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-6">
+        <h2 class="text-2xl font-semibold mb-4 text-ink dark:text-dark-text">Output</h2>
+        <div id="output" class="w-full h-96 p-4 border border-mist dark:border-dark-border rounded-xl bg-gray-50 dark:bg-dark-card font-mono text-sm overflow-auto text-ink dark:text-dark-text">
+          Click "Run Code" to see output here...
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('run-btn').addEventListener('click', async () => {
+  const code = document.getElementById('code-editor').value;
+  const outputDiv = document.getElementById('output');
+  const runBtn = document.getElementById('run-btn');
+
+  runBtn.disabled = true;
+  runBtn.textContent = 'Running...';
+  outputDiv.textContent = 'Executing code...';
+
+  try {
+    const response = await fetch('/run_code', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ code: code }),
+    });
+
+    const data = await response.json();
+    outputDiv.textContent = data.output || data.error;
+  } catch (error) {
+    outputDiv.textContent = 'Error: ' + error.message;
+  } finally {
+    runBtn.disabled = false;
+    runBtn.textContent = '▶️ Run Code';
+  }
+});
+
+// Add interactive hover effects
+document.querySelectorAll('.interactive-btn').forEach(btn => {
+  btn.addEventListener('mouseenter', () => {
+    btn.style.transform = 'scale(1.02) translateY(-1px)';
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'scale(1) translateY(0)';
+  });
+});
+
+// Add click animations
+document.querySelectorAll('.interactive-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.style.transform = 'scale(0.98)';
+    setTimeout(() => {
+      this.style.transform = 'scale(1)';
+    }, 150);
+  });
+});
+</script>
+{% endblock %}

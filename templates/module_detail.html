@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ module.title }} - AIML Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 bg-white dark:bg-dark-bg transition-colors duration-300 min-h-screen">
+  <div class="mb-8 animate-fade-up">
+    <a href="{{ url_for('modules') }}" class="inline-flex items-center gap-2 text-accent dark:text-dark-accent hover:text-glow dark:hover:text-dark-glow transition-colors duration-300 mb-6">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Back to Modules
+    </a>
+
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-3xl font-bold text-ink dark:text-dark-text">{{ module.title }}</h1>
+      <span class="px-4 py-2 rounded-full text-sm font-medium
+        {% if module.level == 'Beginner' %}bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400
+        {% elif module.level == 'Intermediate' %}bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400
+        {% else %}bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400{% endif %}">
+        {{ module.level }}
+      </span>
+    </div>
+  </div>
+
+  <div class="glass dark:glass border border-mist dark:border-dark-border rounded-3xl p-8 animate-fade-up delay-100">
+    <div class="prose prose-lg dark:prose-invert max-w-none mb-8">
+      {{ module.content|safe }}
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="{{ url_for('quiz', module_id=module.id) }}" class="interactive-btn bg-accent dark:bg-dark-accent text-white font-semibold px-8 py-4 rounded-xl hover:bg-glow dark:hover:bg-dark-glow transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-center">
+        📝 Take Quiz
+      </a>
+      <a href="{{ url_for('playground') }}" class="interactive-btn bg-transparent border-2 border-accent dark:border-dark-accent text-accent dark:text-dark-accent font-semibold px-8 py-4 rounded-xl hover:bg-accent dark:hover:bg-dark-accent hover:text-white dark:hover:text-dark-text transition-all duration-300 transform hover:scale-105 text-center">
+        ⚡ Practice Code
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Add interactive hover effects
+document.querySelectorAll('.interactive-btn').forEach(btn => {
+  btn.addEventListener('mouseenter', () => {
+    btn.style.transform = 'scale(1.02) translateY(-1px)';
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'scale(1) translateY(0)';
+  });
+});
+
+// Add click animations
+document.querySelectorAll('.interactive-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.style.transform = 'scale(0.98)';
+    setTimeout(() => {
+      this.style.transform = 'scale(1)';
+    }, 150);
+  });
+});
+</script>
+{% endblock %}
