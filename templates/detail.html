@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }} — AI Learning Playground{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-6 py-16">
+
+  <!-- Back link -->
+  <a href="/learn"
+     class="inline-flex items-center gap-2 text-steel text-sm hover:text-accent transition-colors mb-10 animate-fade-up">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+    </svg>
+    Back to Lessons
+  </a>
+
+  <!-- Topic card -->
+  <div class="glass rounded-3xl p-10 animate-fade-up delay-100">
+
+    <!-- Icon + level badge -->
+    <div class="flex items-start justify-between mb-6">
+      <span class="text-5xl">{{ topic.icon }}</span>
+      <span class="text-xs font-medium px-3 py-1 rounded-full
+        {% if topic.level == 'Beginner' %}bg-green-50 text-green-700
+        {% elif topic.level == 'Intermediate' %}bg-amber-50 text-amber-700
+        {% else %}bg-red-50 text-red-700{% endif %}">
+        {{ topic.level }}
+      </span>
+    </div>
+
+    <!-- Title -->
+    <h1 class="font-serif text-4xl text-ink mb-4">{{ topic.title }}</h1>
+
+    <!-- Duration -->
+    <div class="flex items-center gap-1.5 text-steel text-sm mb-6">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      {{ topic.duration }}
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-mist mb-6"></div>
+
+    <!-- Description -->
+    <p class="text-steel text-base leading-relaxed mb-10">{{ topic.description }}</p>
+
+    <!-- CTA -->
+    <div class="flex items-center gap-3">
+      <button
+        onclick="this.textContent='✓ Marked as Complete'; this.classList.add('bg-green-600'); this.classList.remove('bg-ink','hover:bg-accent');"
+        class="bg-ink text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-accent transition-colors duration-200">
+        Mark as Complete
+      </button>
+      <a href="/quiz"
+         class="text-sm font-medium text-accent hover:underline px-2 py-2.5">
+        Test your knowledge →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+{% endblock %}
